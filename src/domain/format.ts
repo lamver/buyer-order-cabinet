@@ -8,11 +8,13 @@ export function formatMoney(kopecks: number): string {
 
 const pluralRules = new Intl.PluralRules('ru');
 
-export function plural(count: number, one: string, few: string, many: string): string {
+export function pluralWord(count: number, one: string, few: string, many: string): string {
   const form = pluralRules.select(count);
-  const word = form === 'one' ? one : form === 'few' ? few : many;
-  return `${count}\u00a0${word}`;
+  return form === 'one' ? one : form === 'few' ? few : many;
 }
+
+export const plural = (count: number, one: string, few: string, many: string) =>
+  `${count}\u00a0${pluralWord(count, one, few, many)}`;
 
 /** «2-3 рабочих дня» → «2–3 рабочих дня» */
 export const formatEta = (eta: string) => eta.replace(/(\d)-(\d)/g, '$1–$2');

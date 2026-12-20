@@ -1,3 +1,4 @@
+import { notIncluded } from '../domain/copy';
 import { formatEta, formatMoney, formatName, plural } from '../domain/format';
 import { isMatched, type OrderItem } from '../domain/order';
 import type { OrderView, PendingMeaning } from '../domain/status';
@@ -68,7 +69,7 @@ export function ItemsTable({ view }: { view: OrderView }) {
                 {summary.pending > 0 && (
                   <span>
                     {view.pending === 'excluded'
-                      ? `${plural(summary.pending, 'позиция', 'позиции', 'позиций')} не входит в заказ`
+                      ? notIncluded(summary.pending)
                       : `${plural(summary.pending, 'позиция', 'позиции', 'позиций')} без цены, итог может измениться`}
                   </span>
                 )}

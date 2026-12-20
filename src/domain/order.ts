@@ -53,8 +53,15 @@ export const order = rawOrder as Order;
 
 export const isMatched = (item: OrderItem): item is MatchedItem => item.status === 'matched';
 
+export interface OrderSummary {
+  total: number;
+  matched: number;
+  pending: number;
+  sumKopecks: number;
+}
+
 /** Итог считаем из строк и только в целых копейках, чтобы не копить ошибку округления. */
-export function summarize(items: OrderItem[]) {
+export function summarize(items: OrderItem[]): OrderSummary {
   const matched = items.filter(isMatched);
   return {
     total: items.length,
