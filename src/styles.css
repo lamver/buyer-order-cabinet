@@ -1,0 +1,168 @@
+/* Акцент — RAL 8023, цвет труб для наружной канализации.
+   Он всегда значит одно: «здесь сейчас идёт работа или нужно внимание». */
+:root {
+  --ground: #eef1f2;
+  --surface: #ffffff;
+  --ink: #17242b;
+  --muted: #56666f;
+  --line: #d9e0e3;
+  --pipe: #a4562a;
+  --pipe-soft: #fbf1ea;
+  --done: #23705a;
+  color-scheme: light;
+  font-family: 'Golos Text Variable', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--ground);
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, p, dl, dd, ol { margin: 0; }
+ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--pipe); outline-offset: 2px; }
+
+/* Демо-панель намеренно выглядит чужой для кабинета */
+.demo { background: var(--ink); color: #fff; font-size: 14px; }
+.demo-inner {
+  max-width: 1200px; margin: 0 auto; padding: 8px 24px;
+  display: flex; align-items: center; gap: 8px 20px;
+}
+.demo-title { color: #b6c3c9; white-space: nowrap; }
+.demo-options { display: flex; flex-wrap: wrap; gap: 4px; }
+.demo button {
+  border: 0; border-radius: 6px; background: transparent; color: #fff;
+  padding: 6px 12px; white-space: nowrap;
+}
+.demo button:hover { background: #2c3d46; }
+.demo button[aria-pressed='true'] { background: #fff; color: var(--ink); font-weight: 600; }
+.demo :focus-visible { outline-color: #e9a87c; }
+
+.page { max-width: 1200px; margin: 0 auto; padding: 36px 24px 40px; }
+.page-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin-bottom: 20px; }
+.page-header p { color: var(--muted); }
+h1, h2 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+main { display: grid; gap: 20px; }
+
+.panel { background: var(--surface); border-radius: 12px; padding: 28px; min-width: 0; }
+.overview { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 20px; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 10px 18px; border-radius: 8px;
+  border: 1px solid #93a2aa; background: var(--surface); color: var(--ink);
+  font-weight: 600; text-align: center; text-decoration: none;
+}
+.button:hover { background: var(--ground); }
+.button.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+.button.primary:hover { background: #2c3d46; }
+
+/* Статус */
+.status { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+.status h2 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
+.status-details { margin-top: 10px; max-width: 60ch; font-size: 17px; }
+
+/* Этапы собраны как трубопровод: участки и муфты между ними */
+.stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.stages li { position: relative; padding: 28px 12px 0 0; font-size: 14px; line-height: 1.3; }
+.stages li::before { content: ''; position: absolute; top: 3px; left: 0; right: 0; height: 10px; background: var(--line); }
+.stages li::after { content: ''; position: absolute; top: 0; left: 0; width: 8px; height: 16px; border-radius: 2px; background: #b9c5ca; }
+.stages li[data-state='done']::before, .stages li[data-state='done']::after { background: var(--done); }
+.stages li[data-state='current']::before { background: linear-gradient(90deg, var(--pipe) 50%, var(--line) 50%); }
+.stages li[data-state='current']::after { background: var(--pipe); }
+.stage-title { display: block; font-weight: 500; }
+.stage-state { display: block; margin-top: 2px; color: var(--muted); }
+[data-state='next'] .stage-title { color: var(--muted); font-weight: 400; }
+[data-state='current'] .stage-title { font-weight: 700; }
+[data-state='current'] .stage-state { color: var(--pipe); font-weight: 600; }
+
+.guidance { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.guidance dt { font-size: 14px; color: var(--muted); margin-bottom: 2px; }
+.guidance [data-attention='true'] { background: var(--pipe-soft); border-radius: 8px; padding: 16px; }
+.guidance:has([data-attention='true']) { grid-template-columns: 1fr; }
+[data-attention='true'] dt { color: var(--pipe); font-weight: 600; }
+.decision { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+/* Сумма, оплата, счёт */
+.summary { display: flex; flex-direction: column; }
+.summary h2 { font-size: 16px; font-weight: 500; color: var(--muted); }
+.sum { font-size: 36px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+.sum-empty { font-size: 24px; letter-spacing: 0; }
+.sum-note { margin-top: 6px; font-size: 15px; }
+.payment { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; margin: 20px 0; padding: 14px 0; border-block: 1px solid var(--line); }
+.payment-label { color: var(--muted); }
+.payment strong { font-weight: 600; }
+.payment[data-payment='paid'] strong { color: var(--done); }
+.payment-note { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
+.invoice { margin-top: auto; }
+.invoice .button { width: 100%; padding-inline: 12px; }
+.invoice-note { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+/* Товары */
+.items-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.items-head p { color: var(--muted); }
+.items-hint { margin-top: 4px; font-size: 15px; color: var(--muted); max-width: 110ch; }
+table { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 15px; line-height: 1.4; }
+th, td { padding: 14px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th { padding-block: 8px; font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+th.num, td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cell-id { color: var(--muted); width: 36px; }
+.cell-client { width: 25%; }
+.cell-supplier { width: 31%; font-weight: 500; overflow-wrap: break-word; }
+.cell-sum { font-weight: 600; }
+.cell-eta { width: 150px; font-size: 14px; }
+.sub { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--muted); }
+tr[data-pending='searching'] td, tr[data-pending='decision'] td { background: var(--pipe-soft); }
+tr[data-pending='searching'] .pending-title, tr[data-pending='decision'] .pending-title { color: var(--pipe); font-weight: 600; }
+tr[data-pending='excluded'] td { color: var(--muted); }
+td.cell-no-price { padding-left: 24px; }
+tfoot th, tfoot td { border-bottom: 0; padding-top: 18px; font-size: 18px; font-weight: 600; }
+tfoot th span { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
+
+.requisites dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px 24px; margin-top: 16px; }
+.requisites dt { font-size: 14px; color: var(--muted); }
+.requisites dd { overflow-wrap: anywhere; }
+.page-footer { margin-top: 24px; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 960px) {
+  .overview { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Строки таблицы становятся карточками */
+@media (max-width: 820px) {
+  .page { padding: 24px 12px 32px; }
+  .page-header { padding: 0 8px; }
+  .demo-inner { flex-direction: column; align-items: stretch; padding: 8px 12px; }
+  .demo-title { padding-left: 4px; }
+  .demo button { padding: 8px 10px; }
+  .panel { padding: 20px; }
+
+  table, tbody, tfoot, tbody td { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody tr { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 10px 12px; padding: 18px 0; border-top: 1px solid var(--line); }
+  tbody td[class] { padding: 0; border: 0; width: auto; text-align: left; }
+  tbody td[data-label]::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+  tbody td.cell-id { display: none; }
+  tbody td:is(.cell-client, .cell-supplier, .cell-eta, .cell-no-price) { grid-column: 1 / -1; }
+  tbody td.cell-supplier { padding-left: 12px; border-left: 4px solid var(--line); }
+  tr[data-pending='searching'], tr[data-pending='decision'] { margin: 0 -20px; padding: 18px 20px; background: var(--pipe-soft); }
+  tr[data-pending='searching'] td.cell-supplier, tr[data-pending='decision'] td.cell-supplier { border-left-color: var(--pipe); }
+  .cell-eta { font-size: 15px; }
+  tfoot tr { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); }
+  tfoot th, tfoot td { padding: 18px 0 0; }
+  tfoot .foot-spacer { display: none; }
+}
+
+@media (max-width: 620px) {
+  .stages { grid-template-columns: 1fr; }
+  .stages li { display: flex; justify-content: space-between; gap: 12px; padding: 0 0 18px 28px; font-size: 15px; }
+  .stages li:last-child { padding-bottom: 0; }
+  .stages li::before { top: 4px; bottom: -4px; left: 3px; right: auto; width: 10px; height: auto; }
+  .stages li:last-child::before { bottom: 0; }
+  .stages li::after { top: 4px; width: 16px; height: 8px; }
+  .stages li[data-state='current']::before { background: linear-gradient(180deg, var(--pipe) 50%, var(--line) 50%); }
+  .stage-state { margin: 0; font-size: 14px; }
+  .guidance { grid-template-columns: 1fr; gap: 16px; }
+  .decision .button { width: 100%; }
+}
