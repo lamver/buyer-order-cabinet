@@ -48,7 +48,12 @@ export function getCopy(scenario: Scenario, { matched, total, pending }: OrderSu
       return {
         headline:
           pending === 0 ? 'Готовим предложение' : pending === 1 ? 'Подбираем последнюю позицию' : 'Подбираем товары',
-        details: pending === 0 ? progress : `${progress} ${describePending('Ещё ищем', pendingNames)}`,
+        details:
+          matched === 0
+            ? `Подбираем ${positionsAcc(total)}. Цены и сроки появятся здесь.`
+            : pending === 0
+              ? progress
+              : `${progress} ${describePending('Ещё ищем', pendingNames)}`,
         next: 'Закончим подбор и попросим вас проверить предложение.',
         action: null,
         paymentNote: 'Платить рано: сумма может измениться',
@@ -87,14 +92,14 @@ export function getCopy(scenario: Scenario, { matched, total, pending }: OrderSu
       return {
         headline: 'Оплата получена, готовим отгрузку',
         details: 'Срок отгрузки указан у каждого товара и считается со дня оплаты.',
-        next: 'Передадим товары в отгрузку, и статус на этой странице изменится.',
+        next: 'Отгрузим товары, и статус на этой странице изменится.',
         action: null,
         paymentNote: 'Деньги поступили полностью',
       };
     case 'shipping':
       return {
-        headline: 'Заказ передан в отгрузку',
-        details: `Передано в отгрузку: ${positions(matched)}.`,
+        headline: 'Заказ отгружен',
+        details: `Отгружено: ${positions(matched)}.`,
         next: 'Обработка заявки завершена. Счёт останется на этой странице.',
         action: null,
         paymentNote: 'Деньги поступили полностью',

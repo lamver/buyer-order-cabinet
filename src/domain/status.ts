@@ -7,7 +7,7 @@ export const STAGES = [
   { id: 'matching', title: 'Подбор товаров' },
   { id: 'approval', title: 'Согласование' },
   { id: 'invoice', title: 'Счёт' },
-  { id: 'preparing', title: 'Подготовка к отгрузке' },
+  { id: 'shipment', title: 'Отгрузка' },
 ] as const;
 
 export type StageId = (typeof STAGES)[number]['id'];
@@ -34,8 +34,8 @@ export const SCENARIO_CONFIG: Record<Scenario, ScenarioConfig> = {
   approval: { stage: 'approval', payment: 'unpaid', pending: 'decision', invoice: 'preliminary' },
   waiting: { stage: 'matching', payment: 'unpaid', pending: 'searching', invoice: 'preliminary' },
   invoice: { stage: 'invoice', payment: 'unpaid', pending: 'excluded', invoice: 'final' },
-  paid: { stage: 'preparing', payment: 'paid', pending: 'excluded', invoice: 'final' },
-  shipping: { stage: 'preparing', payment: 'paid', pending: 'excluded', invoice: 'final' },
+  paid: { stage: 'shipment', payment: 'paid', pending: 'excluded', invoice: 'final' },
+  shipping: { stage: 'shipment', payment: 'paid', pending: 'excluded', invoice: 'final' },
 };
 
 /** Допустимые переходы. Назад можно только с согласования, если покупатель решил подождать. */
@@ -58,15 +58,18 @@ export function getOrderView(order: Order, scenario: Scenario) {
   const items: OrderItem[] = scenario === 'received' ? order.items.map(withoutOffer) : order.items;
   const pendingNames = items.filter((item) => !isMatched(item)).map((item) => item.clientName);
   const config = SCENARIO_CONFIG[scenario];
+  const summary = summarize(items);
   return {
     scenario,
     ...config,
-    ...getCopy(scenario, summarize(items), pendingNames),
+    ...getCopy(scenario, summary, pendingNames),
     stageIndex: STAGES.findIndex((stage) => stage.id === config.stage),
     /** Все этапы пройдены, текущего больше нет. */
     isComplete: scenario === 'shipping',
     items,
-    summary: summarize(items),
+    summary,
+    /** Пока не подобрано ничего, счёта быть не может. */
+    invoice: summary.matched === 0 ? ('none' as const) : config.invoice,
   };
 }
 

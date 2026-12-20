@@ -43,12 +43,12 @@ describe('состояния', () => {
     expect(reached.size).toBe(SCENARIOS.length);
   });
 
-  it('оплата хранится отдельно и запускает подготовку к отгрузке', () => {
+  it('оплата хранится отдельно и запускает отгрузку', () => {
     const unpaid = getOrderView(order, 'invoice');
     const paid = getOrderView(order, 'paid');
     const shipped = getOrderView(order, 'shipping');
     expect([unpaid.payment, paid.payment, shipped.payment]).toEqual(['unpaid', 'paid', 'paid']);
-    expect([unpaid.stage, paid.stage, shipped.stage]).toEqual(['invoice', 'preparing', 'preparing']);
+    expect([unpaid.stage, paid.stage, shipped.stage]).toEqual(['invoice', 'shipment', 'shipment']);
     expect([paid.isComplete, shipped.isComplete]).toEqual([false, true]);
   });
 
@@ -109,6 +109,13 @@ describe('тексты собираются из данных', () => {
     expect(page(source, 'invoice')).toContain('Вы согласовали 6 позиций. 4 позиции не входят в заказ');
     expect(page(source, 'invoice')).toContain('За 6 согласованных позиций');
     for (const scenario of SCENARIOS) expect(page(source, scenario)).not.toMatch(/9 позиций|[Дд]евять/);
+  });
+
+  it('пока не подобрано ничего, цен и счёта не обещаем', () => {
+    const html = page(withPending(order.items.map((item) => item.id)), 'matching');
+    expect(html).toContain('Подбираем 10 позиций. Цены и сроки появятся здесь.');
+    expect(html).not.toContain('цены и сроки ниже');
+    expect(html).not.toContain('download=');
   });
 
   it('когда подобрано всё, ждать не предлагаем', () => {

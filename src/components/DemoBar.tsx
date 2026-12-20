@@ -7,7 +7,7 @@ const OPTIONS: { scenario: Scenario; label: string }[] = [
   { scenario: 'approval', label: 'Нужно решение' },
   { scenario: 'invoice', label: 'Счёт готов' },
   { scenario: 'paid', label: 'Оплачен' },
-  { scenario: 'shipping', label: 'В отгрузке' },
+  { scenario: 'shipping', label: 'Отгружен' },
 ];
 
 interface Props {

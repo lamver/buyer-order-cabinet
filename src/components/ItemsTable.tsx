@@ -124,7 +124,7 @@ function ItemRow({ item, view }: { item: OrderItem; view: OrderView }) {
       <td role="cell" className="num cell-sum" data-label="Сумма">{formatMoney(item.lineTotalKopecks)}</td>
       <td role="cell" className="cell-eta" data-label="Отгрузка">
         {view.isComplete
-          ? 'Передано в отгрузку'
+          ? 'Отгружено'
           : item.shippingEta
             ? formatEta(item.shippingEta)
             : 'Срок уточняем'}
