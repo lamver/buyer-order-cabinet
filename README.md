@@ -130,7 +130,7 @@ npm run preview  # просмотр сборки
 ```mermaid
 flowchart LR
   ERP[Учётная система] -- события --> API[Сервер кабинета]
-  API -- решение покупателя --> ERP
+  API -- решение --> ERP
   API --> DB[(PostgreSQL)]
   API --> S3[(Хранилище PDF)]
   UI[Кабинет] <-- HTTPS --> API
